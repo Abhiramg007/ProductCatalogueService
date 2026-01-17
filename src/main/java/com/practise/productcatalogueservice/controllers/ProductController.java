@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @RestController
 public class ProductController {
 
@@ -31,5 +34,20 @@ public class ProductController {
 
 
         return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+    }
+
+    @GetMapping("/product")
+    public ResponseEntity<List<ProductDTO>> getProductAllProducts() {
+
+        List<Product> productList = productService.getAllProducts();
+        List<ProductDTO> productDTOList = new ArrayList<>();
+
+        if(productList != null && !productList.isEmpty()){
+            for(Product product : productList){
+                productDTOList.add(product.convert());
+            }
+        }
+
+        return new ResponseEntity<>(productDTOList,HttpStatus.OK);
     }
 }

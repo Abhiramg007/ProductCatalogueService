@@ -7,6 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Service
 public class FakeStoreProductService implements IproductService {
 
@@ -37,5 +40,22 @@ public class FakeStoreProductService implements IproductService {
 
 
         return null;
+    }
+
+    @Override
+    public List<Product> getAllProducts() {
+
+        ResponseEntity<FakeStoreProductDTO[]> fakestoreProductList =
+                restTemplate.getForEntity("https://fakestoreapi.com/products",FakeStoreProductDTO[].class);
+
+        List<Product> productList = new ArrayList<>();
+
+        if(fakestoreProductList.hasBody()){
+            for(FakeStoreProductDTO fakeStoreProductDTO : fakestoreProductList.getBody()){
+                productList.add(fakeStoreProductDTO.convert());
+            }
+        }
+
+        return productList;
     }
 }
